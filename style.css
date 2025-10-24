@@ -1,0 +1,214 @@
+/* Basic reset and modern font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Modern font from Google Fonts */
+    background: linear-to-bottom, #e0eafc, #cfdef3; /* Subtle gradient background */
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh; /* Full viewport height */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page layout */
+main {
+    max-width: 960px; /* Increased max-width for a better look */
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 1fr; /* This ensures a single column layout */
+    gap: 30px; /* Space between sections */
+    flex-grow: 1; /* Allows main content to expand */
+}
+
+/* I have REMOVED the media query that was changing this to two columns.
+   The layout will now be a single column on all screen sizes.
+*/
+
+/* Card-like containers for sections */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px; /* Softer rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* More pronounced, modern shadow */
+    padding: 2.5rem; /* Increased padding */
+    transition: transform 0.2s ease-in-out; /* Hover effect */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* --- UPDATED HEADER --- */
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+    /* Modern gradient from a darker to a lighter blue */
+    background: linear-gradient(90deg, #0056b3 0%, #007bff 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 86, 179, 0.3); /* Color-matched shadow */
+}
+
+header h1 {
+    font-size: 2.8rem; /* Slightly larger */
+    font-weight: 700;
+    letter-spacing: 1px;
+    /* Subtle shadow to make the text lift off the page */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+
+/* --- UPDATED FOOTER --- */
+
+footer {
+    text-align: center;
+    margin-top: auto; /* Pushes footer to the bottom */
+    padding: 25px 20px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    
+    /* Dark background to match the header and "bookend" the page */
+    background-color: #004a99; 
+    color: #e0e0e0; /* Softer text color */
+
+    /* Replaced the thin top border with a thicker accent line */
+    border-top: 4px solid #007bff; 
+}
+
+/* Headings */
+h2 {
+    font-size: 1.8rem;
+    color: #007bff;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after { /* Underline effect */
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    background-color: #007bff;
+    border-radius: 2px;
+}
+
+/* Form element styling */
+.form-group {
+    margin-bottom: 1.5rem; /* Increased spacing */
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px; /* Softer border radius */
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Focus highlight */
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Modern submit button */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background-color: #28a745; /* Green for action */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+.submit-btn:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+
+/* Table container styling */
+.table-responsive {
+    overflow-x: auto; /* Allows table to scroll horizontally on small screens */
+    margin-top: 1.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff; /* Ensure table background is white */
+    border-radius: 8px; /* Match card radius */
+    overflow: hidden; /* Ensures borders/shadows are contained */
+}
+
+th, td {
+    padding: 15px 20px; /* More padding */
+    border-bottom: 1px solid #eee; /* Light bottom border */
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #f8f9fa; /* Lighter header background */
+    font-weight: 600;
+    color: #495057;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none; /* No border on the last row */
+}
+
+tbody tr:hover {
+    background-color: #f0f8ff; /* Subtle hover effect on rows */
+}
+
+/* Message when no projects are added */
+#noProjectsMessage {
+    text-align: center;
+    color: #6c757d;
+    margin-top: 2rem;
+    font-style: italic;
+}
+
+/* Hide message when projects are present */
+.hidden {
+    display: none;
+}
